@@ -1,0 +1,313 @@
+.pachinko-wrapper {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255, 125, 215, 0.22), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(68, 200, 255, 0.2), transparent 44%),
+    linear-gradient(130deg, rgba(26, 11, 41, 0.7), rgba(18, 16, 51, 0.75));
+}
+
+.pachinko-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.pachinko-controls button {
+  border: 1px solid rgba(255, 235, 180, 0.7);
+  border-radius: 999px;
+  background: linear-gradient(130deg, #ff4ea9, #3dbdff);
+  color: #fffdf0;
+  font-weight: 900;
+  padding: 0.46rem 0.95rem;
+  cursor: pointer;
+}
+
+.pachinko-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pachinko-controls p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #f1e5cc;
+}
+
+.pachinko-stage {
+  margin: 1.2rem auto 0;
+  width: min(850px, 94vw);
+  aspect-ratio: 9 / 16;
+  border-radius: 1.25rem;
+  border: 2px solid rgba(255, 213, 124, 0.82);
+  background: linear-gradient(180deg, #1b0037 0%, #0a081f 100%);
+  box-shadow:
+    0 0 0 2px rgba(255, 77, 167, 0.35),
+    0 24px 56px rgba(7, 6, 22, 0.64),
+    0 0 60px rgba(49, 172, 255, 0.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.pachinko-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.led-frame {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border: 4px solid rgba(255, 219, 119, 0.84);
+  border-radius: 1.1rem;
+  z-index: 3;
+}
+
+.led-strip {
+  position: absolute;
+  display: flex;
+  gap: 0.26rem;
+  padding: 0.25rem;
+}
+
+.led-top,
+.led-bottom {
+  left: 0.22rem;
+  right: 0.22rem;
+  justify-content: space-between;
+}
+
+.led-top {
+  top: 0.22rem;
+}
+
+.led-bottom {
+  bottom: 0.22rem;
+}
+
+.led-left,
+.led-right {
+  top: 0.22rem;
+  bottom: 0.22rem;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.led-left {
+  left: 0.22rem;
+}
+
+.led-right {
+  right: 0.22rem;
+}
+
+.led-bulb {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #fff4b9, #ff4ab0 55%, #4ac5ff);
+  box-shadow: 0 0 12px rgba(255, 84, 179, 0.82);
+  animation: blink 0.7s steps(2, jump-none) infinite;
+}
+
+.led-frame.is-static .led-bulb {
+  animation: none;
+}
+
+.screen-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 245, 102, 0.1));
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.screen-flash.active {
+  animation: flash 0.26s ease-out;
+}
+
+.fever-text {
+  margin: 0.9rem 0 0;
+  font-family: 'Bungee', 'Rampart One', cursive;
+  font-size: clamp(2rem, 10vw, 4.3rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.75) rotate(-8deg);
+  color: transparent;
+  background: linear-gradient(90deg, #ff2b8f 0%, #ffd86f 35%, #31c4ff 70%, #7dff7b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(255, 109, 179, 0.4);
+}
+
+.fever-text.is-active {
+  opacity: 1;
+  animation: fever-pop 0.72s cubic-bezier(0.2, 0.95, 0.33, 1.2);
+}
+
+.fever-text.is-static {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+.jackpot-overlay {
+  margin-top: 0.9rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 211, 111, 0.72);
+  background: linear-gradient(145deg, rgba(60, 15, 65, 0.92), rgba(16, 24, 66, 0.92));
+  color: #fff5cf;
+  padding: 1rem;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.32);
+}
+
+.jackpot-overlay h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.48rem);
+  font-family: 'Rampart One', cursive;
+}
+
+.jackpot-overlay p {
+  margin: 0.4rem 0 0;
+}
+
+.jackpot-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.jackpot-actions button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.48rem 0.95rem;
+  font-weight: 800;
+  background: linear-gradient(120deg, #ffe084, #ff75c4);
+  color: #2c1238;
+  cursor: pointer;
+}
+
+.jackpot-actions button.ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffefcb;
+  border: 1px solid rgba(255, 220, 132, 0.5);
+}
+
+.pachinko-static-mode {
+  margin-top: 1rem;
+  border-radius: 1.1rem;
+  border: 2px solid rgba(255, 210, 112, 0.7);
+  min-height: 22rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(170deg, rgba(38, 13, 47, 0.86), rgba(19, 22, 58, 0.88));
+}
+
+.push-start {
+  margin: 0;
+  font-family: 'Bungee', cursive;
+  font-size: clamp(1.8rem, 8vw, 3.2rem);
+  color: #ffe480;
+  letter-spacing: 0.08em;
+}
+
+.topic-shortcuts {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 1rem 1rem;
+}
+
+.topic-shortcuts button {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 116, 0.75);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffefc8;
+  font-weight: 700;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    filter: brightness(1);
+    opacity: 0.85;
+  }
+
+  50% {
+    filter: brightness(1.4);
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fever-pop {
+  0% {
+    transform: scale(0.72) rotate(-8deg);
+  }
+
+  60% {
+    transform: scale(1.12) rotate(4deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .pachinko-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pachinko-stage {
+    border-radius: 0.9rem;
+  }
+
+  .led-bulb {
+    width: 0.46rem;
+    height: 0.46rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen-flash,
+  .screen-flash.active {
+    animation: none;
+    opacity: 0;
+  }
+
+  .fever-text,
+  .fever-text.is-active {
+    animation: none;
+    transform: none;
+  }
+
+  .led-bulb {
+    animation: none;
+  }
+}
