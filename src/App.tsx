@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import Lenis from 'lenis';
-import { Vector3 } from 'three';
+import { PerspectiveCamera, Vector3 } from 'three';
 
 import { sectionIds, type SectionId } from './data/content';
 import { useCameraJourney, type CameraFrame } from './hooks/useCameraJourney';
@@ -41,7 +41,9 @@ function CameraRig({ frame, reducedMotion }: CameraRigProps) {
 
     const factor = reducedMotion ? 1 : Math.min(1, delta * 4.5);
     camera.position.lerp(targetPosition, factor);
-    camera.fov += (frame.fov - camera.fov) * factor;
+    if (camera instanceof PerspectiveCamera) {
+      camera.fov += (frame.fov - camera.fov) * factor;
+    }
     camera.lookAt(targetLookAt);
     camera.updateProjectionMatrix();
   });
