@@ -1,0 +1,18 @@
+---
+import { externalLinks } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <h2>参考リンク</h2>
+  <ul>
+    <li><a href={externalLinks.official.url} target="_blank" rel="noreferrer">{externalLinks.official.label}</a></li>
+    <li><a href={externalLinks.about.url} target="_blank" rel="noreferrer">{externalLinks.about.label}</a></li>
+    <li><a href={externalLinks.learning.url} target="_blank" rel="noreferrer">{externalLinks.learning.label}</a></li>
+    <li><a href={externalLinks.admissions.url} target="_blank" rel="noreferrer">{externalLinks.admissions.label}</a></li>
+    <li><a href={externalLinks.access.url} target="_blank" rel="noreferrer">{externalLinks.access.label}</a></li>
+  </ul>
+  <p class="note">掲載内容は学校紹介レベルの要約です。最新の募集要項や日程は公式ページを確認してください。</p>
+  <p class="copyright">© {year} Kamiyama School Intro</p>
+</footer>

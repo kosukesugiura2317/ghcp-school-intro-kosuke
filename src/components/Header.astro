@@ -1,0 +1,30 @@
+---
+import { navigation, normalizePathForActive, siteMeta, withBase } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+const activePath = normalizePathForActive(currentPath);
+---
+
+<header class="site-header">
+  <p class="site-title"><a href={withBase()}>{siteMeta.title}</a></p>
+  <nav aria-label="ページナビゲーション">
+    <ul class="nav-list">
+      {navigation.map((item) => {
+        const itemPath = normalizePathForActive(item.path);
+        const isActive = itemPath === activePath;
+
+        return (
+          <li>
+            <a href={withBase(item.path)} aria-current={isActive ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>
