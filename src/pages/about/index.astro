@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { externalLinks, sectionHeadings } from '../../data/site';
+
+const headings = sectionHeadings.about;
+---
+
+<BaseLayout
+  title="学校概要"
+  description="神山まるごと高専の学校概要を、公式情報の導線付きで簡潔に紹介します。"
+  currentPath="/about/"
+>
+  <h1>学校概要</h1>
+  <p class="lead">
+    神山まるごと高専の特徴を、公式サイトの公開情報を起点に紹介します。制度や詳細条件は更新されるため、最新情報は必ず公式ページを確認してください。
+  </p>
+
+  <h2>{headings.outline}</h2>
+  <p>
+    学校は、地域と接続しながら実践的に学ぶ姿勢を前面に出しており、学んだことを社会の課題に結びつけることを重視しています。
+    高専としての継続的な学習プロセスを通じ、手を動かして試し、改善を重ねる学びの循環を設計している点が特徴です。
+  </p>
+
+  <h2>公式ページ導線</h2>
+  <ul>
+    <li>公式の学校紹介: <a href={externalLinks.about.url} target="_blank" rel="noreferrer">{externalLinks.about.label}</a></li>
+    <li>公式トップ: <a href={externalLinks.official.url} target="_blank" rel="noreferrer">{externalLinks.official.label}</a></li>
+  </ul>
+
+  <h2>{headings.philosophy}</h2>
+  <p>
+    公式情報では、専門知識だけでなく、チームでの協働、試作と検証、発信と対話といった実務に直結する姿勢を育てる方針が示されています。
+    そのため、知識の暗記に偏らず、実践の中で学びを更新することが前提になっています。
+  </p>
+
+  <h2>{headings.community}</h2>
+  <p>
+    神山町という環境を背景に、学内外の人やプロジェクトと接続しながら学ぶ導線が用意されています。
+    地域での実践や外部との連携に関する取り組みは、公式の学校紹介・ニュースなどで継続的に確認できます。
+  </p>
+
+  <p>
+    出典: <a href={externalLinks.about.url} target="_blank" rel="noreferrer">学校について</a>
+    / <a href={externalLinks.official.url} target="_blank" rel="noreferrer">公式サイト</a>
+  </p>
+</BaseLayout>

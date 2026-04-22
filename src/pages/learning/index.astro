@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { externalLinks, sectionHeadings } from '../../data/site';
+
+const headings = sectionHeadings.learning;
+---
+
+<BaseLayout
+  title="学び"
+  description="神山まるごと高専の学び方を、公式情報をもとに要点整理して紹介します。"
+  currentPath="/learning/"
+>
+  <h1>学び</h1>
+  <p class="lead">
+    学びの内容は年度やカリキュラム改訂で更新されるため、このページでは全体像を扱います。科目名や詳細条件は公式ページで確認してください。
+  </p>
+
+  <h2>{headings.curriculum}</h2>
+  <p>
+    公式情報では、技術領域を横断しながら学ぶ設計が示されており、ソフトウェア・ハードウェア・デザイン・コミュニケーションなどを分断せずに扱う姿勢が見られます。
+    知識を段階的に積み上げるだけでなく、実際の課題で使える形に統合していくことが重視されています。
+  </p>
+
+  <h2>{headings.project}</h2>
+  <p>
+    プロジェクト型の学習では、課題設定、調査、試作、検証、改善を反復しながら、チームで成果を作る経験を積みます。
+    その過程で、単発の正解を覚えるより、変化する状況で学び続けるための習慣を身につけることが狙いです。
+  </p>
+
+  <h2>{headings.growth}</h2>
+  <ul>
+    <li>課題を構造化し、必要な情報を集めて整理する力</li>
+    <li>試作と改善を短いサイクルで回す実践力</li>
+    <li>成果と学びを言語化し、他者と共有する力</li>
+  </ul>
+
+  <p>
+    出典: <a href={externalLinks.learning.url} target="_blank" rel="noreferrer">{externalLinks.learning.label}</a>
+    / <a href={externalLinks.official.url} target="_blank" rel="noreferrer">公式サイト</a>
+  </p>
+</BaseLayout>

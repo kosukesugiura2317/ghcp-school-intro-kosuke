@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { externalLinks, sectionHeadings } from '../../data/site';
+
+const headings = sectionHeadings.admissionsAccess;
+---
+
+<BaseLayout
+  title="入試・アクセス"
+  description="神山まるごと高専の入試導線とアクセス確認の要点を、公式リンク付きで整理します。"
+  currentPath="/admissions-access/"
+>
+  <h1>入試・アクセス</h1>
+  <p class="lead">
+    入試制度や交通情報は更新頻度が高いため、このページでは確認先と読み方を中心に案内します。最終判断は必ず公式情報で行ってください。
+  </p>
+
+  <h2>{headings.admissions}</h2>
+  <p>
+    出願資格、選抜方法、日程、必要書類などは年度ごとに更新されます。まずは公式の入試ページを起点に、最新の募集要項へ進む流れが安全です。
+  </p>
+  <ul>
+    <li><a href={externalLinks.admissions.url} target="_blank" rel="noreferrer">入試情報</a> から最新情報を確認する</li>
+    <li>不明点は公式案内の問い合わせ先を参照する</li>
+    <li>旧年度資料を読む場合は公開日を必ず確認する</li>
+  </ul>
+
+  <h2>{headings.access}</h2>
+  <p>
+    来校時は、公式アクセスページで推奨経路と注意事項を確認してください。天候や交通事情で移動条件が変わることがあるため、移動直前の再確認が有効です。
+  </p>
+  <p>
+    公式案内: <a href={externalLinks.access.url} target="_blank" rel="noreferrer">{externalLinks.access.label}</a>
+  </p>
+
+  <h2>{headings.caution}</h2>
+  <p>
+    学校説明会や入試関連イベントに参加する場合は、案内ページの日時、会場、持ち物、申込方法をセットで確認してください。
+    特にオンライン開催・現地開催の区別は更新時に変わる可能性があるため注意が必要です。
+  </p>
+
+  <p>
+    出典: <a href={externalLinks.admissions.url} target="_blank" rel="noreferrer">入試情報</a>
+    / <a href={externalLinks.access.url} target="_blank" rel="noreferrer">アクセス</a>
+    / <a href={externalLinks.official.url} target="_blank" rel="noreferrer">公式サイト</a>
+  </p>
+</BaseLayout>

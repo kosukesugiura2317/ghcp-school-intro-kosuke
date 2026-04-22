@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { externalLinks, sectionHeadings, withBase } from '../data/site';
+
+const headings = sectionHeadings.home;
+---
+
+<BaseLayout
+  title="トップ"
+  description="神山まるごと高専の公式情報をもとに、学校の概要・学び・入試アクセスを簡潔に紹介します。"
+  currentPath="/"
+>
+  <h1>神山高専紹介サイト</h1>
+  <p class="lead">
+    このサイトは、神山まるごと高専の公式公開情報をもとに、学校紹介として読みやすく整理したテキスト中心の案内です。
+    細かな募集要項や日程は毎年更新されるため、最終確認は公式ページで行ってください。
+  </p>
+
+  <h2>{headings.intro}</h2>
+  <p>
+    神山まるごと高専は、社会とつながる実践的な学びを重視し、テクノロジーとものづくりを横断して取り組む教育を掲げています。
+    本サイトでは、初めて学校を知る人向けに「学校概要」「学び」「入試・アクセス」の順で確認できるよう構成しました。
+  </p>
+
+  <h2>{headings.pages}</h2>
+  <ul>
+    <li><a href={withBase('about/')}>学校概要</a> 学校の考え方や地域との関係を確認できます。</li>
+    <li><a href={withBase('learning/')}>学び</a> 学習スタイルと育てたい力を整理しています。</li>
+    <li><a href={withBase('admissions-access/')}>入試・アクセス</a> 公式導線と確認のポイントをまとめています。</li>
+  </ul>
+
+  <h2>{headings.links}</h2>
+  <p>
+    公式サイト: <a href={externalLinks.official.url} target="_blank" rel="noreferrer">{externalLinks.official.label}</a>
+  </p>
+  <p>
+    参考ページ: <a href={externalLinks.about.url} target="_blank" rel="noreferrer">学校について</a> /
+    <a href={externalLinks.learning.url} target="_blank" rel="noreferrer">学びについて</a> /
+    <a href={externalLinks.admissions.url} target="_blank" rel="noreferrer">入試情報</a> /
+    <a href={externalLinks.access.url} target="_blank" rel="noreferrer">アクセス</a>
+  </p>
+</BaseLayout>
